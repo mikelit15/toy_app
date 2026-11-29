@@ -12,6 +12,12 @@ In this chapter-two Phoenix exercise, a learner creates a user, writes a micropo
 
 Phoenix routes the user and micropost forms to separate controllers. Ecto validates both micropost fields and checks the length of the message before writing it to PostgreSQL. The migration stores the author ID in an integer column and accepts an ID that belongs to no user. Use the ID of an existing user to show the post on their profile. The user detail template takes the first post from the loaded association, which accounts for the error on an empty profile. [Micropost changeset](lib/toy_app/posts/micropost.ex) · [Database migration](priv/repo/migrations/20251029141055_create_microposts.exs) · [User detail template](lib/toy_app_web/controllers/user_html/show.html.heex)
 
+## What the two lists show
+
+Open `/users` for the name and email directory, or `/microposts` to see each message next to its numeric author ID. Selecting a row opens its detail page. Each list also has edit and delete actions. A user's detail screen displays one associated post even when the user has written several, so use the micropost list to find the others. Editing a post's content changes the stored record. Editing its **User** field assigns it to a different numeric ID. [User list](lib/toy_app_web/controllers/user_html/index.html.heex) · [Micropost list](lib/toy_app_web/controllers/micropost_html/index.html.heex)
+
+The user form requires both name and email. The account schema checks that these fields are present, but does not check email syntax or uniqueness. There is no password field or sign-in step. These users are directory entries a learner can manage from the browser. Ecto loads each user's microposts when the accounts context fetches that user for the detail screen. [User schema](lib/toy_app/accounts/user.ex) · [Accounts context](lib/toy_app/accounts.ex)
+
 ## Run locally
 
 With Elixir 1.19.1, Erlang/OTP 28 and PostgreSQL running, give the development role permission to create `toy_app_dev`. Run `mix setup`, then `mix phx.server`. The test suite includes known failures for the generated welcome page, users without posts, and comparisons between loaded and unloaded associations. [Development settings](config/dev.exs) · [Open the user list](http://localhost:4000/)
