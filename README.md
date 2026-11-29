@@ -18,6 +18,12 @@ Open `/users` for the name and email directory, or `/microposts` to see each mes
 
 The user form requires both name and email. The account schema checks that these fields are present, but does not check email syntax or uniqueness. There is no password field or sign-in step. These users are directory entries a learner can manage from the browser. Ecto loads each user's microposts when the accounts context fetches that user for the detail screen. [User schema](lib/toy_app/accounts/user.ex) · [Accounts context](lib/toy_app/accounts.ex)
 
+## Correct a saved message
+
+Give Ada Reader a post that says `Book club meets Tuesday.` Open it in the micropost directory and choose **Edit**. Change Tuesday to Thursday and leave **User** alone. Saving redirects to that post's detail URL with the message “Micropost updated successfully.” Return to the directory to see the corrected text under the same ID.
+
+Try a second edit with 281 characters. The changeset rejects it and the controller redisplays the edit form. Opening the detail URL in another tab still shows the saved Thursday message. Shorten the text to 280 characters or fewer and save again. If you delete Ada's only post from the directory, the post disappears and her user row remains. Open the user list to find her, then add another post before opening her detail page. [Edit and delete actions](lib/toy_app_web/controllers/micropost_controller.ex) · [Validation](lib/toy_app/posts/micropost.ex)
+
 ## Run locally
 
 With Elixir 1.19.1, Erlang/OTP 28 and PostgreSQL running, give the development role permission to create `toy_app_dev`. Run `mix setup`, then `mix phx.server`. The test suite includes known failures for the generated welcome page, users without posts, and comparisons between loaded and unloaded associations. [Development settings](config/dev.exs) · [Open the user list](http://localhost:4000/)
